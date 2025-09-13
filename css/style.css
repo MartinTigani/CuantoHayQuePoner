@@ -1,0 +1,93 @@
+body {
+    font-family: Arial, sans-serif;
+    background: lightblue;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1,h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  label {
+    font-weight: bold;
+    color: #444;
+  }
+
+  input[type="number"] {
+    padding: 6px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100px;
+    text-align: right;
+  }
+
+  .persona {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: background 0.3s;
+  }
+
+  .persona:hover {
+    background: #eef5ff;
+  }
+
+  .persona img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+
+  .persona span {
+    flex: 1;
+    margin-left: 10px;
+    color: #333;
+  }
+
+  .resultado {
+    min-width: 150px;
+    text-align: right;
+    font-weight: bold;
+    color: #006400;
+  }
+
+  .resultado.paga {
+    color: #b22222; /* rojo si debe pagar */
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  button:hover {
+    background: #0056b3;
+  }

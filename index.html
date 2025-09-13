@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuanto Hay Que Poner</title>
+  
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    .persona {
+      margin-bottom: 8px;
+    }
+    .resultado {
+      margin-left: 10px;
+      font-weight: bold;
+      color: darkgreen;
+    }
+  </style>
+</head>
+<body>
+    <audio id="musica">
+  <source src="./audio/audio.aac" type="audio/mp3">
+</audio>
+<audio id="agradecimiento">
+  <source src="./audio/agredecimiento.aac" type="audio/mp3">
+</audio>
+<script>
+  const audio = document.getElementById("musica");
+  let reproducido = false; // para que solo suene una vez
+
+  document.addEventListener("click", () => {
+    if (!reproducido) {
+      audio.currentTime = 0; // empieza desde el inicio
+      audio.play();
+      reproducido = true;    // marca que ya se reprodujo
+    }
+  });
+</script>
+
+  <h1>Cuanto Hay Que Poner</h1>
+  <h2>Familia Tigani-Aranda</h2>
+  <form id="calcForm" onsubmit="return false;">
+    <label>Monto total a dividir: 
+      <input type="number" id="cantidad" required>
+    </label>
+    <br><br>
+
+    <!-- Inputs de cada persona -->
+    <div class="persona">El Mejor: 
+        <img src="./imagenes/tincho.enc" alt="foto de tincho" width="50" height="50">
+        <input type="number" id="p1" value=""> 
+        <span class="resultado" id="r1"></span>
+    </div>
+    <div class="persona">Romi: 
+        <img src="./imagenes/romi.enc" alt="foto de romi" width="50" height="50">
+      <input type="number" id="p2" value=""> 
+      <span class="resultado" id="r2"></span>
+    </div>
+    <div class="persona">Faby: 
+    <img src="./imagenes/faby.enc" alt="foto de faby" width="50" height="50">
+      <input type="number" id="p3" value=""> 
+      <span class="resultado" id="r3"></span>
+    </div>
+    <div class="persona">Ari: 
+        <img src="./imagenes/vaneAri.enc" alt="foto de Ari" width="50" height="50">
+      <input type="number" id="p4" value=""> 
+      <span class="resultado" id="r4"></span>
+    </div>
+    <div class="persona">Vane: 
+        <img src="./imagenes/vaneAri.enc" alt="foto de vane" width="50" height="50">
+      <input type="number" id="p5" value=""> 
+      <span class="resultado" id="r5"></span>
+    </div>
+    <div class="persona">Vicky: 
+        <img src="./imagenes/vicky.enc" alt="foto de vicky" width="50" height="50">
+      <input type="number" id="p6" value=""> 
+      <span class="resultado" id="r6"></span>
+    </div>
+    <div class="persona">Jesus: 
+        <img src="./imagenes/jesus.enc" alt="foto de jesus" width="50" height="50">
+      <input type="number" id="p7" value=""> 
+      <span class="resultado" id="r7"></span>
+    </div>
+    <div class="persona">Charo: 
+        <img src="./imagenes/charo.enc" alt="foto de charo" width="50" height="50">
+      <input type="number" id="p8" value=""> 
+      <span class="resultado" id="r8"></span>
+    </div>
+    <div class="persona">Gustavo: 
+        <img src="./imagenes/gustavo.enc" alt="foto de gustavo" width="50" height="50">
+      <input type="number" id="p9" value=""> 
+      <span class="resultado" id="r9"></span>
+    </div>
+
+    <br>
+    <button onclick="calcular()">Calcular</button>
+  </form>
+
+  <script>
+    function calcular() {
+        
+        const audio = document.getElementById("agradecimiento");
+        audio.currentTime = 0; // Reiniciar al inicio
+        audio.play();
+        const cantidad = parseFloat(document.getElementById("cantidad").value);
+
+      // tomar montos de las 8 personas
+      let montos = [];
+      for (let i = 1; i <= 9; i++) {
+        montos.push(parseFloat(document.getElementById("p" + i).value) || 0);
+      }
+
+      // suma total
+      const suma = montos.reduce((a, b) => a + b, 0);
+
+      // lo que le corresponde a cada uno
+      const cuota = suma / cantidad;
+
+      // calcular diferencia para cada persona
+      for (let i = 0; i < 9; i++) {
+        const span = document.getElementById("r" + (i+1));
+        const diferencia = montos[i] - cuota;
+        let texto = "";
+
+        if (diferencia > 0) {
+            texto = "Debe recibir $" + diferencia.toFixed(2);
+            span.className = "resultado"; // verde
+         } else if (diferencia < 0) {
+        texto = "Debe pagar $" + Math.abs(diferencia).toFixed(2);
+        span.className = "resultado paga"; // rojo
+        } else {
+            texto = "Está justo";
+        span.className = "resultado"; // verde
+    }
+
+    span.textContent = texto;
+    }
+
+      
+    }
+  </script>
+</body>
+</html>
